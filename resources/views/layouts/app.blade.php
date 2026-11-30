@@ -140,17 +140,21 @@
             text-align: center;
         
         nav form { margin: 0; }
-        nav button {
+        .btn-salir {
             margin: 0;
             padding: 0.35rem 0.9rem;
-            color: #ffffff;
-            border-color: rgba(255, 255, 255, 0.45);
+            background-color: rgba(220, 38, 38, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #ffffff !important;
+            font-weight: 600;
+            font-size: 0.88rem;
+            border-radius: 0.4rem;
+            transition: background-color 0.2s, transform 0.1s;
         }
-        nav button:hover {
-            background-color: rgba(255, 255, 255, 0.16);
+        .btn-salir:hover {
+            background-color: #b91c1c;
             border-color: #ffffff;
         }
-                }
     </style>
 </head>
 <body>
@@ -191,11 +195,11 @@
                         </small>
                     </li>
                     <li>
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button type="submit" class="secondary outline">Salir</button>
-                        </form>
-                    </li>
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit" class="btn-salir">Salir</button>
+                            </form>
+                        </li>
                 </ul>
             @endauth
         </nav>
