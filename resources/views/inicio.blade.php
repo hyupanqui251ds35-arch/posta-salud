@@ -30,13 +30,17 @@
     </div>
 
     {{-- Accesos rápidos --}}
+    @if (auth()->user()->tieneRol('administrador', 'recepcion'))
     <article>
         <header><strong>Accesos rápidos</strong></header>
         <div class="acciones">
             <a href="{{ route('pacientes.create') }}" role="button">+ Nuevo paciente</a>
-            <a href="{{ route('personal-medico.create') }}" role="button" class="secondary">+ Nuevo profesional</a>
+            @if (auth()->user()->tieneRol('administrador'))
+                <a href="{{ route('personal-medico.create') }}" role="button" class="secondary">+ Nuevo profesional</a>
+            @endif
         </div>
     </article>
+    @endif
 
     {{-- Agenda de hoy --}}
     <h2>Próximas citas de hoy</h2>

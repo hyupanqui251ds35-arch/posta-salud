@@ -181,10 +181,12 @@
                         <a href="{{ route('pacientes.index') }}"
                            class="{{ request()->routeIs('pacientes.*') ? 'activo' : '' }}">Pacientes</a>
                     </li>
+                    @if (auth()->user()->tieneRol('administrador'))
                     <li>
                         <a href="{{ route('personal-medico.index') }}"
-                           class="{{ request()->routeIs('personal-medico.*') ? 'activo' : '' }}">Personal médico</a>
+                        class="{{ request()->routeIs('personal-medico.*') ? 'activo' : '' }}">Personal médico</a>
                     </li>
+                    @endif
                     <li><a href="#">Citas</a></li>
                     <li><a href="#">Atenciones</a></li>
                 </ul>
