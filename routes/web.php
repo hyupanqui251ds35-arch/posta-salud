@@ -6,6 +6,7 @@ use App\Http\Controllers\PersonalMedicoController;
 use App\Models\Cita;
 use App\Models\Paciente;
 use App\Models\PersonalMedico;
+use App\Http\Controllers\SesionController;
 
 Route::get('/', function () {
     return view('inicio', [
@@ -30,3 +31,6 @@ Route::resource('personal-medico', PersonalMedicoController::class)
 Route::patch('personal-medico/{personalMedico}/estado',
     [PersonalMedicoController::class, 'cambiarEstado'])
     ->name('personal-medico.estado');
+Route::get('/login', [SesionController::class, 'create'])->name('login');
+Route::post('/login', [SesionController::class, 'store'])->name('login.store');
+Route::post('/logout', [SesionController::class, 'destroy'])->name('logout');

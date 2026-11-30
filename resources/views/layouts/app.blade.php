@@ -138,23 +138,36 @@
             border-top: 1px solid #cbd5e1;
             color: #475569;
             text-align: center;
+        
+        nav form { margin: 0; }
+        nav button {
+            margin: 0;
+            padding: 0.35rem 0.9rem;
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.45);
         }
+        nav button:hover {
+            background-color: rgba(255, 255, 255, 0.16);
+            border-color: #ffffff;
+        }
+                }
     </style>
 </head>
 <body>
     <header class="topbar">
-        <div class="container">
-            <nav>
-                <ul>
-                    <li>
-                        <strong>
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M11 2a2 2 0 0 0-2 2v5H4a2 2 0 0 0-2 2v2c0 1.1.9 2 2 2h5v5c0 1.1.9 2 2 2h2a2 2 0 0 0 2-2v-5h5a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-5V4a2 2 0 0 0-2-2h-2z"/>
-                            </svg>
-                            {{ config('app.name') }}
-                        </strong>
-                    </li>
-                </ul>
+    <div class="container">
+        <nav>
+            <ul>
+                <li>
+                    <strong>
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M11 2a2 2 0 0 0-2 2v5H4a2 2 0 0 0-2 2v2c0 1.1.9 2 2 2h5v5c0 1.1.9 2 2 2h2a2 2 0 0 0 2-2v-5h5a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-5V4a2 2 0 0 0-2-2h-2z"/>
+                        </svg>
+                        {{ config('app.name') }}
+                    </strong>
+                </li>
+            </ul>
+            @auth
                 <ul>
                     <li>
                         <a href="{{ route('inicio') }}"
@@ -171,9 +184,23 @@
                     <li><a href="#">Citas</a></li>
                     <li><a href="#">Atenciones</a></li>
                 </ul>
-            </nav>
-        </div>
-    </header>
+                <ul>
+                    <li>
+                        <small style="color: #e0f2fe;">
+                            {{ auth()->user()->name }} · {{ auth()->user()->nombreRol() }}
+                        </small>
+                    </li>
+                    <li>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="secondary outline">Salir</button>
+                        </form>
+                    </li>
+                </ul>
+            @endauth
+        </nav>
+    </div>
+</header>
 
     <main class="container">
         @if (session('ok'))
